@@ -13,11 +13,13 @@ LazyData: TRUE
 VignetteBuilder: knitr
 Suggests: BiocStyle, knitr, rmarkdown, testthat
 RoxygenNote: 7.2.3
-NeedsCompilation: no
+NeedsCompilation: yes
 SystemRequirements: JAGS 4.x.y
-Imports: graphics, grDevices, RColorBrewer, gplots, futile.logger, stats, utils, methods, ape, phyclust, Matrix, fastcluster, parallelDist, dplyr, HiddenMarkov, ggplot2, edgeR, coin, caTools, digest, RANN, igraph, reshape2, rjags, fitdistrplus, future, foreach, doParallel, Seurat, BiocGenerics, SummarizedExperiment, SingleCellExperiment, tidyr, parallel, coda, gridExtra, argparse
+Imports: Rcpp, matrixStats, graphics, grDevices, RColorBrewer, gplots, futile.logger, stats, utils, methods, ape, phyclust, Matrix, fastcluster, parallelDist, dplyr, HiddenMarkov, ggplot2, edgeR, coin, caTools, digest, RANN, igraph, reshape2, rjags, fitdistrplus, future, foreach, doParallel, Seurat, BiocGenerics, SummarizedExperiment, SingleCellExperiment, tidyr, parallel, coda, gridExtra, argparse
 URL: https://github.com/broadinstitute/inferCNV/wiki
+LinkingTo: Rcpp
 Collate: 
+    'RcppExports.R'
     'SplatterScrape.R'
     'data.R'
     'inferCNV.R'
@@ -36,3 +38,4 @@ Collate:
     'infercnv_sampling.R'
     'noise_reduction.R'
     'seurat_interaction.R'
+    'zzz_autozyme.R'

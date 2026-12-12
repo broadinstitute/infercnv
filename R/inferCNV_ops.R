@@ -467,7 +467,6 @@ run <- function(infercnv_obj,
                         mcmc_obj = readRDS(reload_info$expected_file_names[[i]])
                         if (!.compare_args(infercnv_obj@options, unlist(reload_info$relevant_args[1:i]), mcmc_obj@options)) {
                             rm(mcmc_obj)
-                            invisible(gc())
                         }
                         else {
                             mcmc_obj@options = infercnv_obj@options
@@ -479,7 +478,6 @@ run <- function(infercnv_obj,
                         hmm.infercnv_obj = readRDS(reload_info$expected_file_names[[i]])
                         if (!.compare_args(infercnv_obj@options, unlist(reload_info$relevant_args[1:i]), hmm.infercnv_obj@options)) {
                             rm(hmm.infercnv_obj)
-                            invisible(gc())
                         }
                         else {
                             hmm.infercnv_obj@options = infercnv_obj@options
@@ -521,7 +519,6 @@ run <- function(infercnv_obj,
                     }
                     else {
                         rm(reloaded_infercnv_obj)
-                        invisible(gc())
                     }
                 }
             }
@@ -616,7 +613,6 @@ run <- function(infercnv_obj,
         if (save_rds) {
             saveRDS(infercnv_obj, reload_info$expected_file_names[[step_count]])
         }
-        invisible(gc())
 
         ## Plot incremental steps.
         if (plot_steps){
@@ -654,7 +650,6 @@ run <- function(infercnv_obj,
             if (save_rds) {
                 saveRDS(infercnv_obj, reload_info$expected_file_names[[step_count]])
             }
-            invisible(gc())
             
             ## Plot incremental steps.
             if (plot_steps){
@@ -727,7 +722,6 @@ run <- function(infercnv_obj,
             if (save_rds) {
                 saveRDS(infercnv_obj, reload_info$expected_file_names[[step_count]])
             }
-            invisible(gc())
             
             if (plot_steps) {
                 plot_cnv(infercnv_obj,
@@ -773,7 +767,6 @@ run <- function(infercnv_obj,
         if (save_rds) {
             saveRDS(infercnv_obj, reload_info$expected_file_names[[step_count]])
         }
-        invisible(gc())
         
         if (plot_steps) {
             plot_cnv(infercnv_obj,
@@ -819,7 +812,6 @@ run <- function(infercnv_obj,
             if (save_rds) {
                 saveRDS(infercnv_obj, reload_info$expected_file_names[[step_count]])
             }
-            invisible(gc())
             
             ## Plot incremental steps.
             if (plot_steps){
@@ -872,7 +864,6 @@ run <- function(infercnv_obj,
         if (save_rds) {
             saveRDS(infercnv_obj, reload_info$expected_file_names[[step_count]])
         }
-        invisible(gc())
         
         ## Plot incremental steps.
         if (plot_steps){
@@ -913,7 +904,6 @@ run <- function(infercnv_obj,
         if (save_rds) {
             saveRDS(infercnv_obj, reload_info$expected_file_names[[step_count]])
         }
-        invisible(gc())
         
         ## Plot incremental steps.
         if (plot_steps) {
@@ -954,7 +944,6 @@ run <- function(infercnv_obj,
         if (save_rds) {
             saveRDS(infercnv_obj, reload_info$expected_file_names[[step_count]])
         }
-        invisible(gc())
         
         if (plot_steps) {
             plot_cnv(infercnv_obj,
@@ -992,7 +981,6 @@ run <- function(infercnv_obj,
             if (save_rds) {
                 saveRDS(infercnv_obj, reload_info$expected_file_names[[step_count]])
             }
-            invisible(gc())
             
             ## Plot incremental steps.
             if (plot_steps){
@@ -1033,7 +1021,6 @@ run <- function(infercnv_obj,
         if (save_rds) {
             saveRDS(infercnv_obj, reload_info$expected_file_names[[step_count]])
         }
-        invisible(gc())
         
         if (plot_steps) {
             plot_cnv(infercnv_obj,
@@ -1099,7 +1086,6 @@ run <- function(infercnv_obj,
                     saveRDS(subclusters_per_chr, tmp)
                 }
             }
-            invisible(gc())
             
             if (plot_steps) {
                 
@@ -1156,7 +1142,6 @@ run <- function(infercnv_obj,
             saveRDS(infercnv_obj, file=file.path(out_dir, "preliminary.infercnv_obj"))
         }
         
-        invisible(gc())
     
         if (! (no_prelim_plot | no_plot) ) {
             
@@ -1205,7 +1190,6 @@ run <- function(infercnv_obj,
             if (save_rds) {
                 saveRDS(infercnv_obj, reload_info$expected_file_names[[step_count]])
             }
-            invisible(gc())
             
             ## Plot incremental steps.
             if (plot_steps) {
@@ -1325,7 +1309,6 @@ run <- function(infercnv_obj,
                 saveRDS(hmm.infercnv_obj, reload_info$expected_file_names[[step_count]])
             }
 
-            invisible(gc())
                         
             if (! no_plot) {
                 
@@ -1421,7 +1404,6 @@ run <- function(infercnv_obj,
             if (save_rds) {
                 saveRDS(hmm.infercnv_obj, reload_info$expected_file_names[[step_count]])
             }
-            invisible(gc())
             
             if (! no_plot) {
                 ## Plot HMM pred img after cnv removal
@@ -1474,7 +1456,6 @@ run <- function(infercnv_obj,
             if (save_rds) {
                 saveRDS(hmm.infercnv_obj, reload_info$expected_file_names[[step_count]])
             }
-            invisible(gc())
             
             ## Plot HMM pred img
             if (! no_plot) {
@@ -1527,7 +1508,6 @@ run <- function(infercnv_obj,
                 saveRDS(infercnv_obj, reload_info$expected_file_names[[step_count]])
             }
             
-            invisible(gc())
             
             ## Plot incremental steps.
             if (plot_steps) {
@@ -1591,7 +1571,6 @@ run <- function(infercnv_obj,
             if (save_rds) {
                 saveRDS(infercnv_obj, reload_info$expected_file_names[[step_count]])
             }
-            invisible(gc())
             
             if (plot_steps) {
                 plot_cnv(infercnv_obj,
@@ -1628,7 +1607,6 @@ run <- function(infercnv_obj,
         
         
         flog.info("\n\n## Making the final infercnv heatmap ##")
-        invisible(gc())
         plot_cnv(infercnv_obj,
                  k_obs_groups=k_obs_groups,
                  cluster_by_groups=cluster_by_groups,
